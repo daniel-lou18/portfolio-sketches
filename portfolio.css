@@ -19,6 +19,7 @@
   --font-main: "Space Grotesk", sans-serif;
   --max-width: 1440px;
   --gutter: 48px;
+  --navbar-height: 80px;
 }
 
 * {
@@ -58,7 +59,7 @@ body {
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 var(--gutter);
-  height: 80px;
+  height: var(--navbar-height);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -188,33 +189,41 @@ body {
   transform: translateX(4px);
 }
 
-/* HERO */
+/* HERO: nav (fixed) + this block = 100vh; carousel flush to viewport bottom */
 .hero {
-  min-height: 100vh;
+  margin-top: var(--navbar-height);
+  height: calc(100vh - var(--navbar-height));
   display: flex;
   flex-direction: column;
   background: var(--white);
+  min-height: 0;
 }
 
 .hero-inner-wrapper {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
   width: 100%;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
 
 .hero-inner {
   flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
   max-width: var(--max-width);
   margin: 0 auto;
   padding: 0 var(--gutter);
   width: 100%;
-  padding-top: 80px;
   position: relative;
 }
 
 /* Geometric decoration */
 .hero-geo {
   position: absolute;
-  top: 80px;
+  top: 0;
   right: var(--gutter);
   width: 500px;
   height: 500px;
@@ -273,10 +282,10 @@ body {
   right: 150px;
 }
 
-/* Content */
+/* Content: sits at bottom of .hero-inner (above carousel) */
 .hero-content {
   max-width: 100%;
-  padding: 80px 0 60px;
+  padding: 0 0 clamp(48px, 6vh, 84px);
   position: relative;
   z-index: 1;
 }
@@ -396,6 +405,13 @@ body {
 }
 
 /* Tech Stack Carousel */
+.tech-carousel-container {
+  flex-shrink: 0;
+  width: 100%;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
 .tech-carousel-wrapper {
   max-width: var(--max-width);
   margin: 0 auto;
@@ -404,24 +420,29 @@ body {
 }
 
 .tech-carousel {
-  padding-top: 24px;
-  padding-bottom: 48px;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 32px);
+  padding-block: 24px;
 }
 
 .tech-carousel-header {
-  margin-bottom: 16px;
+  flex-shrink: 0;
 }
 
 .tech-carousel-label {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.15em;
   color: var(--gray-500);
+  white-space: nowrap;
 }
 
 .carousel-container {
   position: relative;
+  flex: 1;
+  min-width: 0;
 }
 
 .carousel-wrapper {
@@ -476,11 +497,12 @@ body {
   align-items: center;
   justify-content: center;
   padding: 12px 24px;
-  background: var(--gray-50);
-  border: 1px solid var(--gray-100);
+  /* background: var(--gray-50);
+  border: 1px solid var(--gray-100); */
   border-radius: 4px;
   font-size: 13px;
   font-weight: 500;
+  text-transform: uppercase;
   color: var(--gray-700);
   white-space: nowrap;
   transition: all 0.3s ease;
@@ -490,7 +512,7 @@ body {
   background: var(--black);
   color: var(--white);
   border-color: var(--black);
-  transform: translateY(-2px);
+  /* transform: translateY(-2px); */
 }
 
 .tech-item-icon {
@@ -525,10 +547,6 @@ body {
 }
 
 @media (max-width: 768px) {
-  .navbar-inner {
-    height: 70px;
-  }
-
   .navbar-center {
     display: none;
   }
@@ -543,6 +561,7 @@ body {
 
   :root {
     --gutter: 24px;
+    --navbar-height: 70px;
   }
 
   .hero-geo {
@@ -550,7 +569,7 @@ body {
   }
 
   .hero-content {
-    padding: 60px 0 48px;
+    padding: 0 0 clamp(24px, 4vh, 40px);
   }
 
   .hero-row {

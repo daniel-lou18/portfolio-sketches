@@ -1,13 +1,283 @@
-<!doctype html>
-<html lang="en">
+<html lang="fr">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>portfolio-sketches</title>
+    <title>Portfolio - Design: Geometric Modern</title>
+    <link rel="stylesheet" href="portfolio.css" />
   </head>
   <body>
-    <div id="app"></div>
-    <script type="module" src="/src/main.ts"></script>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="navbar-inner">
+        <!-- Left: Name + Status -->
+        <div class="navbar-left">
+          <span class="name">Daniel Derudder</span>
+          <div class="status-badge">
+            <span class="status-dot"></span>
+            <span class="status-text">Available</span>
+          </div>
+        </div>
+
+        <!-- Center: Navigation -->
+        <div class="navbar-center">
+          <a href="#projets" class="nav-link">Projets</a>
+          <a href="#about" class="nav-link">À propos</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+
+        <!-- Right: CTA -->
+        <div class="navbar-right">
+          <a href="mailto:alex@example.com" class="cta-button">
+            <span>Me contacter</span>
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M17 8l4 4m0 0l-4 4m4-4H3"
+              ></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <canvas id="dot-grid"></canvas>
+      <div class="hero-inner-wrapper">
+        <div class="hero-inner">
+          <!-- Geometric decoration -->
+          <!-- <div class="hero-geo">
+            <div class="geo-circle geo-circle-1"></div>
+            <div class="geo-circle geo-circle-2"></div>
+            <div class="geo-circle geo-circle-3"></div>
+            <div class="geo-line geo-line-1"></div>
+            <div class="geo-line geo-line-2"></div>
+          </div> -->
+
+          <!-- Content -->
+          <div class="hero-content">
+            <!-- Eyebrow -->
+            <div class="hero-eyebrow">
+              <span class="hero-eyebrow-line"></span>
+              <span class="hero-eyebrow-text">Portfolio</span>
+            </div>
+
+            <!-- Headline -->
+            <h1 class="hero-headline">
+              <span>Développeur</span>
+              <span>Full Stack</span>
+              <span class="outline">TypeScript</span>
+            </h1>
+
+            <!-- Subhead + CTA Row -->
+            <div class="hero-row">
+              <!-- Subhead -->
+              <p class="hero-subhead">
+                Développeur full stack trilingue (FR — NL — EN) basé à Paris. Je
+                crée des applications web et sites internet.
+              </p>
+
+              <!-- CTA Group -->
+              <div class="hero-cta">
+                <a href="#projets" class="hero-cta-primary">
+                  <span>Voir les projets</span>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M19 14l-7 7m0 0l-7-7m7 7V3"
+                    ></path>
+                  </svg>
+                </a>
+                <a href="#about" class="hero-cta-secondary">
+                  En savoir plus
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                    stroke="currentColor"
+                  >
+                    <path
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      stroke-width="2"
+                      d="M9 5l7 7-7 7"
+                    ></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tech Stack Carousel -->
+      <div class="tech-carousel-container">
+        <div class="tech-carousel-wrapper">
+          <div class="tech-carousel">
+            <div class="tech-carousel-header">
+              <span class="tech-carousel-label">Mon stack actuel</span>
+            </div>
+            <div class="carousel-container">
+              <div class="carousel-wrapper">
+                <div class="carousel-track">
+                  <!-- First set -->
+                  <div class="tech-item">React</div>
+                  <div class="tech-item">Node.js</div>
+                  <div class="tech-item">TypeScript</div>
+                  <div class="tech-item">JavaScript</div>
+                  <div class="tech-item">PostgreSQL</div>
+                  <div class="tech-item">Drizzle ORM</div>
+                  <div class="tech-item">Cloudflare Workers</div>
+                  <div class="tech-item">Next.js</div>
+                  <div class="tech-item">Tailwind CSS</div>
+                  <div class="tech-item">Docker</div>
+                  <div class="tech-item">Git</div>
+                  <div class="tech-item">GraphQL</div>
+                  <!-- Duplicate set for seamless loop -->
+                  <div class="tech-item">React</div>
+                  <div class="tech-item">Node.js</div>
+                  <div class="tech-item">TypeScript</div>
+                  <div class="tech-item">JavaScript</div>
+                  <div class="tech-item">PostgreSQL</div>
+                  <div class="tech-item">Drizzle ORM</div>
+                  <div class="tech-item">Cloudflare Workers</div>
+                  <div class="tech-item">Next.js</div>
+                  <div class="tech-item">Tailwind CSS</div>
+                  <div class="tech-item">Docker</div>
+                  <div class="tech-item">Git</div>
+                  <div class="tech-item">GraphQL</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      (() => {
+        const canvas = document.getElementById("dot-grid");
+        const ctx = canvas.getContext("2d");
+        const hero = document.querySelector(".hero");
+
+        const SPACING = Number.parseFloat(
+          getComputedStyle(document.documentElement).getPropertyValue(
+            "--dot-grid-spacing"
+          )
+        ) || 24;
+        const DOT_BASE_RADIUS = 1;
+        const BULGE_RADIUS = 160;
+        const BULGE_STRENGTH = 16;
+        const LERP_SPEED = 0.05;
+
+        const mouse = { x: -9999, y: -9999 };
+        const smooth = { x: -9999, y: -9999 };
+        let raf;
+
+        function resize() {
+          const rect = hero.getBoundingClientRect();
+          const dpr = window.devicePixelRatio || 1;
+          canvas.width = rect.width * dpr;
+          canvas.height = rect.height * dpr;
+          canvas.style.width = rect.width + "px";
+          canvas.style.height = rect.height + "px";
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        hero.addEventListener("mousemove", (e) => {
+          const rect = hero.getBoundingClientRect();
+          mouse.x = e.clientX - rect.left;
+          mouse.y = e.clientY - rect.top;
+          if (smooth.x < -9000) {
+            smooth.x = mouse.x;
+            smooth.y = mouse.y;
+          }
+        });
+
+        hero.addEventListener("mouseleave", () => {
+          mouse.x = -9999;
+          mouse.y = -9999;
+        });
+
+        function draw() {
+          smooth.x += (mouse.x - smooth.x) * LERP_SPEED;
+          smooth.y += (mouse.y - smooth.y) * LERP_SPEED;
+
+          const w = canvas.width / (window.devicePixelRatio || 1);
+          const h = canvas.height / (window.devicePixelRatio || 1);
+
+          ctx.clearRect(0, 0, w, h);
+
+          const cols = Math.ceil(w / SPACING) + 2;
+          const rows = Math.ceil(h / SPACING) + 2;
+          const padX = (w - (cols - 1) * SPACING) / 2;
+          const padY = (h - (rows - 1) * SPACING) / 2;
+
+          const br2 = BULGE_RADIUS * BULGE_RADIUS;
+
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const baseX = padX + c * SPACING;
+              const baseY = padY + r * SPACING;
+
+              const dx = baseX - smooth.x;
+              const dy = baseY - smooth.y;
+              const dist2 = dx * dx + dy * dy;
+
+              let x = baseX;
+              let y = baseY;
+              let radius = DOT_BASE_RADIUS;
+              let alpha = 0.22;
+              let colorR = 0,
+                colorG = 0,
+                colorB = 0;
+
+              if (dist2 < br2) {
+                const dist = Math.sqrt(dist2);
+                const t = 1 - dist / BULGE_RADIUS;
+                const ease = t * t * (3 - 2 * t);
+
+                const angle = Math.atan2(dy, dx);
+                const push = ease * BULGE_STRENGTH;
+                x += Math.cos(angle) * push;
+                y += Math.sin(angle) * push;
+
+                radius = DOT_BASE_RADIUS + ease * 1.8;
+                alpha = 0.22 + ease * 0.48;
+
+                colorR = Math.round(20 * ease);
+                colorG = Math.round(184 * ease);
+                colorB = Math.round(166 * ease);
+              }
+
+              ctx.beginPath();
+              ctx.arc(x, y, radius, 0, 6.2832);
+              ctx.fillStyle = `rgba(${colorR},${colorG},${colorB},${alpha})`;
+              ctx.fill();
+            }
+          }
+
+          raf = requestAnimationFrame(draw);
+        }
+
+        window.addEventListener("resize", resize);
+        resize();
+        draw();
+      })();
+    </script>
   </body>
 </html>

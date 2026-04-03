@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects Section - Combined Animation</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+        :root {
+            --black: #0d0d0d;
+            --white: #fafafa;
+            --gray-50: #f5f5f5;
+            --gray-100: #ebebeb;
+            --gray-200: #d4d4d4;
+            --gray-500: #737373;
+            --gray-700: #404040;
+            --accent: #14b8a6;
+            --accent-light: rgba(20, 184, 166, 0.1);
+            --font-main: 'Space Grotesk', sans-serif;
+            --max-width: 1200px;
+            --gutter: 48px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-main);
+            background-color: var(--white);
+            color: var(--black);
+            line-height: 1.5;
+        }
+
+        /* NAVBAR (simplified) */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-100);
+            padding: 20px 0;
+        }
+
+        .navbar-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--gutter);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .name {
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .status-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            background: var(--accent-light);
+            border-radius: 100px;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--accent);
+        }
+
+        .status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        /* PROJECTS SECTION */
+        .projects-section {
+            padding: 120px 0 80px;
+        }
+
+        .projects-inner {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 var(--gutter);
+        }
+
+        .projects-header {
+            margin-bottom: 80px;
+        }
+
+        .projects-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--gray-500);
+            margin-bottom: 24px;
+        }
+
+        .projects-label::before {
+            content: '';
+            width: 32px;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .projects-title {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+        }
+
+        /* GRID */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 64px 48px;
+        }
+
+        /* PROJECT CARD */
+        .project-card {
+            position: relative;
+        }
+
+        /* ============================================
+           ANIMATION 2: CLIP PATH DIAGONAL REVEAL
+           Cards reveal with a diagonal wipe effect
+           ============================================ */
+
+        .project-image {
+            position: relative;
+            aspect-ratio: 4 / 3;
+            overflow: hidden;
+            background: var(--gray-50);
+            margin-bottom: 24px;
+            /* Initial clip-path state */
+            clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+            transition: clip-path 1s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .project-card.visible .project-image {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* Staggered delays */
+        .project-card:nth-child(1) .project-image { transition-delay: 0s; }
+        .project-card:nth-child(2) .project-image { transition-delay: 0.1s; }
+        .project-card:nth-child(3) .project-image { transition-delay: 0.2s; }
+        .project-card:nth-child(4) .project-image { transition-delay: 0.3s; }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        /* ============================================
+           ANIMATION 3: HOVER EFFECTS
+           Float lift, geometric accent, title color
+           ============================================ */
+
+        /* Hover lift effect */
+        .project-card:hover .project-image img {
+            transform: scale(1.08);
+        }
+
+        /* Geometric accent circle */
+        .project-accent {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--accent);
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(0);
+            transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .project-card:hover .project-accent {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .project-accent::after {
+            content: '';
+            position: absolute;
+            inset: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        /* Hover Overlay */
+        .project-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(13, 13, 13, 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.4s ease;
+        }
+
+        .project-card:hover .project-overlay {
+            background: rgba(13, 13, 13, 0.25);
+        }
+
+        .project-overlay-text {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            color: var(--white);
+            opacity: 0;
+            transform: translateY(10px) scale(0.9);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .project-card:hover .project-overlay-text {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Info with fade-in */
+        .project-info {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s;
+        }
+
+        .project-card.visible .project-info {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .project-details {
+            flex: 1;
+        }
+
+        .project-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            letter-spacing: -0.01em;
+            transition: color 0.3s ease;
+        }
+
+        .project-card:hover .project-title {
+            color: var(--accent);
+        }
+
+        .project-category {
+            font-size: 13px;
+            color: var(--gray-500);
+            font-weight: 400;
+        }
+
+        .project-year {
+            font-size: 13px;
+            color: var(--gray-500);
+            font-weight: 500;
+            flex-shrink: 0;
+            transition: color 0.3s ease;
+        }
+
+        .project-card:hover .project-year {
+            color: var(--black);
+        }
+
+        /* Geometric line - slides in from left on hover */
+        .project-line {
+            height: 1px;
+            background: var(--gray-200);
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--accent);
+            transition: left 0.6s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+
+        .project-card:hover .project-line::after {
+            left: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            :root {
+                --gutter: 24px;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .projects-title {
+                font-size: 32px;
+            }
+
+            .project-card:hover .project-image img {
+                transform: scale(1.05);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <span class="name">Alexandre Martin</span>
+            <div class="status-badge">
+                <span class="status-dot"></span>
+                <span>Open to work</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PROJECTS SECTION -->
+    <section class="projects-section">
+        <div class="projects-inner">
+            <header class="projects-header">
+                <div class="projects-label">Selected Work</div>
+                <h2 class="projects-title">Projects</h2>
+            </header>
+
+            <div class="projects-grid">
+                <!-- Project 1 -->
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1551650975-87deedd944c3?w=800&q=80" alt="Mobile App Project">
+                        <div class="project-accent"></div>
+                        <div class="project-overlay">
+                            <span class="project-overlay-text">View Project</span>
+                        </div>
+                    </div>
+                    <div class="project-line"></div>
+                    <div class="project-info">
+                        <div class="project-details">
+                            <h3 class="project-title">Exploid Game</h3>
+                            <p class="project-category">Mobile App</p>
+                        </div>
+                        <span class="project-year">2024</span>
+                    </div>
+                </article>
+
+                <!-- Project 2 -->
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&q=80" alt="Dashboard Project">
+                        <div class="project-accent"></div>
+                        <div class="project-overlay">
+                            <span class="project-overlay-text">View Project</span>
+                        </div>
+                    </div>
+                    <div class="project-line"></div>
+                    <div class="project-info">
+                        <div class="project-details">
+                            <h3 class="project-title">Fintech Dashboard</h3>
+                            <p class="project-category">Web Application</p>
+                        </div>
+                        <span class="project-year">2024</span>
+                    </div>
+                </article>
+
+                <!-- Project 3 -->
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1559028012-481c04fa702d?w=800&q=80" alt="E-commerce Project">
+                        <div class="project-accent"></div>
+                        <div class="project-overlay">
+                            <span class="project-overlay-text">View Project</span>
+                        </div>
+                    </div>
+                    <div class="project-line"></div>
+                    <div class="project-info">
+                        <div class="project-details">
+                            <h3 class="project-title">Luxe Commerce</h3>
+                            <p class="project-category">E-commerce</p>
+                        </div>
+                        <span class="project-year">2023</span>
+                    </div>
+                </article>
+
+                <!-- Project 4 -->
+                <article class="project-card">
+                    <div class="project-image">
+                        <img src="https://images.unsplash.com/photo-1558655146-9f40138edfeb?w=800&q=80" alt="SaaS Platform Project">
+                        <div class="project-accent"></div>
+                        <div class="project-overlay">
+                            <span class="project-overlay-text">View Project</span>
+                        </div>
+                    </div>
+                    <div class="project-line"></div>
+                    <div class="project-info">
+                        <div class="project-details">
+                            <h3 class="project-title">CloudStack</h3>
+                            <p class="project-category">SaaS Platform</p>
+                        </div>
+                        <span class="project-year">2023</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Intersection Observer for scroll animations
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.2
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.project-card').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

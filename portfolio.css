@@ -70,6 +70,11 @@
   --space-8: 2rem; /* 32px */
   --space-10: 2.5rem; /* 40px */
   --space-12: 3rem; /* 48px */
+  --space-16: 4rem; /* 64px */
+  --space-20: 5rem; /* 80px */
+  --space-24: 6rem; /* 96px */
+  --space-36: 9rem; /* 144px */
+  --space-48: 12rem; /* 192px */
 
   /* Radii */
   --radius-sm: 4px;
@@ -857,11 +862,8 @@ body {
   opacity: 0;
   transform: translate(-50%, -50%);
   transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              height 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-              opacity 0.25s ease,
-              border-color 0.3s ease,
-              box-shadow 0.4s ease,
-              background-color 0.35s ease;
+    height 0.4s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s ease,
+    border-color 0.3s ease, box-shadow 0.4s ease, background-color 0.35s ease;
 }
 
 .showcase-cursor.is-visible {
@@ -874,16 +876,15 @@ body {
   border-color: var(--accent);
   background-color: rgb(var(--color-teal-rgb) / 0.06);
   box-shadow: 0 0 20px rgb(var(--color-teal-rgb) / 0.2),
-              0 0 48px rgb(var(--color-teal-rgb) / 0.06);
+    0 0 48px rgb(var(--color-teal-rgb) / 0.06);
 }
 
 /* ---- Card magnetic base ---- */
 .project-showcase .project-card {
   cursor: none;
   will-change: translate;
-  transition: scale 0.55s cubic-bezier(0.33, 1, 0.68, 1),
-              filter 0.5s ease,
-              opacity 0.45s ease;
+  transition: scale 0.55s cubic-bezier(0.33, 1, 0.68, 1), filter 0.5s ease,
+    opacity 0.45s ease;
 }
 
 /* Sibling cards shrink + blur when one card is active */
@@ -911,8 +912,7 @@ body {
   opacity: 1;
   padding-top: var(--space-3);
   transition: max-height 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.05s,
-              opacity 0.4s ease 0.1s,
-              padding-top 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.4s ease 0.1s, padding-top 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .project-showcase .project-stack li {
@@ -938,10 +938,18 @@ body {
   transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.project-card.is-active .project-stack li:nth-child(1) { transition-delay: 0.1s; }
-.project-card.is-active .project-stack li:nth-child(2) { transition-delay: 0.16s; }
-.project-card.is-active .project-stack li:nth-child(3) { transition-delay: 0.22s; }
-.project-card.is-active .project-stack li:nth-child(4) { transition-delay: 0.28s; }
+.project-card.is-active .project-stack li:nth-child(1) {
+  transition-delay: 0.1s;
+}
+.project-card.is-active .project-stack li:nth-child(2) {
+  transition-delay: 0.16s;
+}
+.project-card.is-active .project-stack li:nth-child(3) {
+  transition-delay: 0.22s;
+}
+.project-card.is-active .project-stack li:nth-child(4) {
+  transition-delay: 0.28s;
+}
 
 @media (max-width: 768px) {
   .project-showcase-grid {
@@ -1044,12 +1052,61 @@ body {
   padding: 0 var(--gutter) clamp(var(--space-12), 8vh, 96px);
 }
 
+.about-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: clamp(var(--space-12), 6vw, var(--space-16));
+}
+
 .about-prose {
+  flex: 1 1 50%;
+  min-width: 0;
+  min-height: 0;
   max-width: 600px;
 }
 
 .about-prose .project-desc:last-child {
   margin-bottom: 0;
+}
+
+.about-media {
+  position: relative;
+  flex: 1 1 50%;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.about-photo-frame {
+  position: relative;
+  flex: 1 1 auto;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-sm);
+  background: var(--color-neutral-100);
+}
+
+.about-photo {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 145%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  object-position: center top;
+  will-change: transform;
+  transform: translateX(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .about-photo {
+    width: 100%;
+    will-change: auto;
+    transform: none !important;
+  }
 }
 
 .project-item {
@@ -1239,6 +1296,26 @@ body {
   .projects-header {
     padding-top: var(--space-10);
     padding-bottom: var(--space-8);
+  }
+
+  .about-layout {
+    flex-direction: column;
+    gap: var(--space-10);
+  }
+
+  .about-prose {
+    flex: none;
+    max-width: 100%;
+  }
+
+  .about-media {
+    flex: none;
+    width: 100%;
+  }
+
+  .about-photo-frame {
+    flex: none;
+    aspect-ratio: 4 / 5;
   }
 
   .project-item-content {

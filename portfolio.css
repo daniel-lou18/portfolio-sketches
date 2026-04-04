@@ -1030,6 +1030,28 @@ body {
   padding-bottom: 30vh;
 }
 
+/* ====== ABOUT ====== */
+
+.about {
+  position: relative;
+  background: var(--white);
+  scroll-margin-top: var(--navbar-height);
+}
+
+.about-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter) clamp(var(--space-12), 8vh, 96px);
+}
+
+.about-prose {
+  max-width: 600px;
+}
+
+.about-prose .project-desc:last-child {
+  margin-bottom: 0;
+}
+
 .project-item {
   position: sticky;
   top: calc(

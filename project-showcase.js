@@ -30,6 +30,11 @@
     ];
     if (!showcase || !cards.length) return;
 
+    const surfaces = cards.map(
+      (card) =>
+        card.querySelector(".project-card-surface") || card
+    );
+
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
@@ -57,7 +62,7 @@
     let insideShowcase = false;
     let activeCard = null;
 
-    const springs = cards.map(() => ({
+    const springs = surfaces.map(() => ({
       x: 0,
       y: 0,
       vx: 0,
@@ -124,7 +129,7 @@
 
       if (activeCard) {
         const idx = cards.indexOf(activeCard);
-        const rect = activeCard.getBoundingClientRect();
+        const rect = surfaces[idx].getBoundingClientRect();
         const cx = rect.left + rect.width / 2;
         const cy = rect.top + rect.height / 2;
         springs[idx].tx = (mouse.x - cx) * PULL_X;
@@ -141,9 +146,9 @@
         s.y += s.vy;
 
         if (Math.abs(s.x) > 0.02 || Math.abs(s.y) > 0.02) {
-          cards[i].style.translate = s.x + "px " + s.y + "px";
+          surfaces[i].style.translate = s.x + "px " + s.y + "px";
         } else if (s.tx === 0 && s.ty === 0) {
-          cards[i].style.translate = "";
+          surfaces[i].style.translate = "";
           s.x = 0;
           s.y = 0;
           s.vx = 0;

@@ -103,6 +103,12 @@
 
   /* Hero / canvas (grid in hero aligns to this where possible) */
   --dot-grid-spacing: 24px;
+  /* Dot grid colors — space-separated RGB, read by dot-grid.js (footer overrides) */
+  --dot-grid-dot-rgb: 0 0 0;
+  /* Same components as --color-teal-rgb */
+  --dot-grid-accent-rgb: 20 184 166;
+
+  --footer-height: 280px;
   --hero-content-pad-y: clamp(var(--space-12), 6vh, 84px);
   --hero-content-pad-y-sm: clamp(var(--space-6), 4vh, var(--space-10));
   --hero-headline-size-sm: 48px;
@@ -302,7 +308,7 @@ body {
   min-height: 0;
 }
 
-#dot-grid {
+.dot-grid-host > .dot-grid-canvas {
   position: absolute;
   top: 0;
   left: 0;
@@ -310,6 +316,16 @@ body {
   height: 100%;
   pointer-events: none;
   z-index: 0;
+}
+
+/* FOOTER — dark surface + light dot grid (tokens override :root grid colors) */
+.site-footer {
+  position: relative;
+  height: var(--footer-height);
+  background-color: var(--color-neutral-950);
+  /* --color-neutral-300 base, --color-neutral-100 at full bulge */
+  --dot-grid-dot-rgb: 212 212 212;
+  --dot-grid-accent-rgb: 245 245 245;
 }
 
 .hero-inner-wrapper {

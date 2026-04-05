@@ -580,7 +580,7 @@ body {
   /* background: var(--gray-50);
   border: 1px solid var(--gray-100); */
   border-radius: var(--radius-sm);
-  font-size: var(--text-md);
+  font-size: var(--text-base);
   font-weight: var(--font-medium);
   text-transform: uppercase;
   color: var(--gray-700);
@@ -983,7 +983,7 @@ body {
 /* ====== PROJECTS ====== */
 
 .projects {
-  --project-top-height: 52px;
+  --project-top-height: 67px;
   position: relative;
   background: var(--white);
   scroll-margin-top: var(--navbar-height);
@@ -1096,7 +1096,7 @@ body {
 .project-item-top {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: var(--space-4) var(--gutter);
+  padding: var(--space-6) var(--gutter);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1136,7 +1136,7 @@ body {
   font-weight: var(--font-bold);
   line-height: 1;
   letter-spacing: var(--tracking-headline);
-  color: var(--color-neutral-300);
+  color: var(--color-accent-border);
 }
 
 .project-detail {
